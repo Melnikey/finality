@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"log"
 	"os"
 
 	"main.go/pkg/structurs"
@@ -35,14 +34,24 @@ func New(dbPath string) (*SQLiteStorage, error) {
 	if err != nil {
 		return nil, err
 	}
+	defer func ()  {
+		if err != nil {
+			db.Close()
+		}
+	}()
+
 	if install {
 		_, err = db.Exec(schema)
 		if err != nil {
-			log.Fatal(err)
+			return nil, fmt.Errorf("Ошибка инициализации схемы: %w", err)
 		}
 	}
 	storage := &SQLiteStorage{DB: db}
 	return storage, nil
+}
+
+func (s *SQLiteStorage) Close() error {
+    return s.DB.Close()
 }
 
 func (s *SQLiteStorage) GetTask(id string) (*structs.Task, error) {

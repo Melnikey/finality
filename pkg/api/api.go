@@ -49,7 +49,7 @@ func GetTask(w http.ResponseWriter, r *http.Request, store storage.TaskStorage) 
 }
 
 func CreateTask(w http.ResponseWriter, r *http.Request, store storage.TaskStorage) {
-	var req structs.CreateTaskRequest
+	var req structs.Task
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid JSON: " + err.Error()})
 		return

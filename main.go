@@ -11,6 +11,7 @@ func main() {
     if err != nil {
         log.Fatalf("Ошибка подключения к базе данных: %v", err)
     }
+    defer store.Close()
     srv := server.New(store, "7540") 
     srv.SetupRoutes()
     log.Println("Запускаем сервер на порту 7540...")
